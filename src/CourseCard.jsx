@@ -6,11 +6,11 @@ class CourseCard extends Component {
     const BASEURL = import.meta.env.BASE_URL;
 
     return (
-      <div className="course-card">
-        <img src={BASEURL + data.img} alt={data.name} />
+      <article className="course-card">
+        <img src={`${BASEURL}${data.img}`} alt={`${data.name} course`} loading="lazy" />
 
         <div className="content">
-          <div className="title">{data.name}</div>
+          <h2 className="title">{data.name}</h2>
 
           <div className="details">
             Duration: {data.duration}
@@ -20,7 +20,7 @@ class CourseCard extends Component {
             {data.price}
           </div>
         </div>
-      </div>
+      </article>
     );
   }
 }

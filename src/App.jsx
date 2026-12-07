@@ -6,26 +6,33 @@ import './App.css'
 export default class App extends Component {
   constructor() {
     super()
-    this.state = {courses:[
-{name:"Data Structures &Algorithms", duration:"40hrs", price:"Rs.1700", img:"1.jpg"},
-{name:"Java Programming", duration:"30hrs", price:"Rs.2500", img:"2.jpg"},
-{name:"React Js", duration:"55hrs", price:"Rs.2900", img:"3"},
-{name:"Machine Learning", duration:"110hrs", price:"Rs.29000", img:"4"},
-    ]};
+    this.state = {
+      courses: [
+        { id: 1, name: "Data Structures & Algorithms", duration: "40 hrs", price: "Rs.1700", img: "1.jpg" },
+        { id: 2, name: "Java Programming", duration: "30 hrs", price: "Rs.2500", img: "2.jpg" },
+        { id: 3, name: "React JS", duration: "55 hrs", price: "Rs.2900", img: "3.png" },
+        { id: 4, name: "Machine Learning", duration: "110 hrs", price: "Rs.29000", img: "4.webp" },
+      ],
+    };
   }
+
   render() {
-    const {courses} = this.state;
+    const { courses } = this.state;
+
     return (
-      <div>
       <div className='app'>
-        <div className='header'>Course Catalog - 2500030104 - P.Chaithanya Raj</div>
-        <div className='section'>
-          {courses.map((data)=>(
-            <CourseCard data={data} />
+        <header className='header'>
+          <h1>Course Catalog</h1>
+          <p>2500030104 - P. Chaithanya Raj</p>
+        </header>
+        <main className='section'>
+          {courses.map((course) => (
+            <CourseCard key={course.id} data={course} />
           ))}
-        </div>
-        <div className='footer'>Copyright @2026. All rights reserved.- P.Chaithanaya Raj</div>
-      </div>
+        </main>
+        <footer className='footer'>
+          Copyright © 2026. All rights reserved. - P. Chaithanya Raj
+        </footer>
       </div>
     )
   }
